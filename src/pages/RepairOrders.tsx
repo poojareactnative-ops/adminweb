@@ -46,36 +46,37 @@ export function RepairOrders() {
   };
 
   return (
-    <div className="space-y-6 animate-fadeIn">
-      <h1 className="text-2xl sm:text-3xl font-bold font-heading">Repair Orders</h1>
+    <>
+      <div className="space-y-6 animate-fadeIn">
+        <h1 className="text-2xl sm:text-3xl font-bold font-heading">Repair Orders</h1>
 
-      <DataTable
-        data={orders}
-        onRowClick={handleRowClick}
-        columns={[
-          { header: "Order ID", accessorKey: "id" },
-          { header: "Customer", accessorKey: "customer" },
-          { header: "Device", accessorKey: "device" },
-          { header: "Issue", accessorKey: "issue" },
-          { header: "Cost", cell: (item) => `₹${item.cost}` },
-          {
-            header: "Status",
-            cell: (item) => <StatusBadge status={item.status} />,
-          },
-          {
-            header: "Action",
-            cell: (item) => (
-              <button
-                onClick={(e) => { e.stopPropagation(); handleRowClick(item); }}
-                className="text-primary hover:text-primary-hover font-medium text-sm transition-colors"
-              >
-                Edit Order
-              </button>
-            ),
-          },
-        ]}
-      />
-
+        <DataTable
+          data={orders}
+          onRowClick={handleRowClick}
+          columns={[
+            { header: "Order ID", accessorKey: "id" },
+            { header: "Customer", accessorKey: "customer" },
+            { header: "Device", accessorKey: "device" },
+            { header: "Issue", accessorKey: "issue" },
+            { header: "Cost", cell: (item) => `₹${item.cost}` },
+            {
+              header: "Status",
+              cell: (item) => <StatusBadge status={item.status} />,
+            },
+            {
+              header: "Action",
+              cell: (item) => (
+                <button
+                  onClick={(e) => { e.stopPropagation(); handleRowClick(item); }}
+                  className="text-primary hover:text-primary-hover font-medium text-sm transition-colors"
+                >
+                  Edit Order
+                </button>
+              ),
+            },
+          ]}
+        />
+      </div>
       <Drawer
         isOpen={!!selectedOrder}
         onClose={() => setSelectedOrder(null)}
@@ -158,6 +159,6 @@ export function RepairOrders() {
           </div>
         )}
       </Drawer>
-    </div>
+    </>
   );
 }

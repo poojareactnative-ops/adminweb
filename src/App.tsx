@@ -4,6 +4,7 @@ import { Dashboard } from "./pages/Dashboard";
 import { RepairOrders } from "./pages/RepairOrders";
 import { ShopkeepersList } from "./pages/ShopkeepersList";
 import { TransactionsNotifications } from "./pages/TransactionsNotifications";
+import { Transactions } from "./pages/Transations";
 
 const router = createBrowserRouter([
   {
@@ -14,7 +15,7 @@ const router = createBrowserRouter([
       { path: "orders", element: <RepairOrders /> },
       { path: "orders/:orderId", element: <RepairOrders /> },
       { path: "shopkeepers", element: <ShopkeepersList /> },
-      { path: "transactions", element: <TransactionsNotifications /> },
+      { path: "transactions", element: <Transactions /> },
       { path: "notifications", element: <TransactionsNotifications /> },
       {
         path: "settings",
