@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Plus } from "lucide-react";
 import { DataTable } from "../components/ui/DataTable";
 import { Drawer } from "../components/ui/Drawer";
 import { AddPartnerForm } from "./AddPartnerForm";
@@ -7,13 +8,14 @@ export function ShopkeepersList() {
   const [isAddPartnerOpen, setIsAddPartnerOpen] = useState(false);
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold font-heading">Shopkeepers</h1>
+    <div className="space-y-6 animate-fadeIn">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <h1 className="text-2xl sm:text-3xl font-bold font-heading">Shopkeepers</h1>
         <button
           onClick={() => setIsAddPartnerOpen(true)}
-          className="bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 transition"
+          className="btn-primary self-start sm:self-auto"
         >
+          <Plus className="w-4 h-4" />
           Add Partner
         </button>
       </div>
@@ -22,6 +24,7 @@ export function ShopkeepersList() {
         data={[
           { id: "SHP-001", name: "TechFix Central", location: "Downtown", activeRepairs: 5, commissionRate: "15%" },
           { id: "SHP-002", name: "Mobile Heroes", location: "Westside Mall", activeRepairs: 2, commissionRate: "10%" },
+          { id: "SHP-003", name: "QuickRepair Hub", location: "MG Road", activeRepairs: 8, commissionRate: "12%" },
         ]}
         columns={[
           { header: "ID", accessorKey: "id" },
@@ -32,13 +35,10 @@ export function ShopkeepersList() {
         ]}
       />
 
-      <Drawer
+      <AddPartnerForm
         isOpen={isAddPartnerOpen}
         onClose={() => setIsAddPartnerOpen(false)}
-        title="Add New Partner"
-      >
-        <AddPartnerForm onClose={() => setIsAddPartnerOpen(false)} />
-      </Drawer>
+      />
     </div>
   );
 }

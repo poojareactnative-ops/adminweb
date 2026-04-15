@@ -3,87 +3,106 @@ import { DataTable } from "../components/ui/DataTable";
 
 export function TransactionsNotifications() {
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="space-y-8 animate-fadeIn">
 
-      {/* Financials / Transactions */}
+      {/* Transactions Section */}
       <div>
-        <h1 className="text-3xl font-bold font-heading mb-6">Transactions</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold font-heading mb-6">Transactions</h1>
 
-        <div className="bg-card p-6 rounded-xl border border-slate-200 shadow-sm mb-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-slate-800 flex items-center gap-2">
+        {/* Payout Progress */}
+        <div className="card p-5 sm:p-6 mb-6">
+          <div className="flex items-center justify-between mb-5">
+            <h3 className="font-semibold text-slate-800 flex items-center gap-2 text-sm sm:text-base">
               <CreditCard className="w-5 h-5 text-primary" />
               Pending Payouts
             </h3>
-            <span className="text-sm font-medium text-slate-500">₹1,250 Total</span>
+            <span className="text-sm font-semibold text-primary tabular-nums">₹1,250 Total</span>
           </div>
 
-          <div className="mb-2 flex justify-between text-sm">
-            <span className="text-slate-600">TechFix Central</span>
-            <span className="font-medium">₹850</span>
-          </div>
-          <div className="w-full bg-slate-100 rounded-full h-2.5 mb-4">
-            <div className="bg-primary h-2.5 rounded-full" style={{ width: '65%' }}></div>
-          </div>
+          <div className="space-y-4">
+            <div>
+              <div className="flex justify-between text-sm mb-1.5">
+                <span className="text-slate-600">TechFix Central</span>
+                <span className="font-semibold text-slate-800 tabular-nums">₹850</span>
+              </div>
+              <div className="w-full bg-slate-100 rounded-full h-2">
+                <div className="bg-primary h-2 rounded-full transition-all duration-500" style={{ width: '65%' }} />
+              </div>
+            </div>
 
-          <div className="mb-2 flex justify-between text-sm">
-            <span className="text-slate-600">Mobile Heroes</span>
-            <span className="font-medium">₹400</span>
-          </div>
-          <div className="w-full bg-slate-100 rounded-full h-2.5">
-            <div className="bg-emerald-500 h-2.5 rounded-full" style={{ width: '35%' }}></div>
+            <div>
+              <div className="flex justify-between text-sm mb-1.5">
+                <span className="text-slate-600">Mobile Heroes</span>
+                <span className="font-semibold text-slate-800 tabular-nums">₹400</span>
+              </div>
+              <div className="w-full bg-slate-100 rounded-full h-2">
+                <div className="bg-emerald-500 h-2 rounded-full transition-all duration-500" style={{ width: '35%' }} />
+              </div>
+            </div>
           </div>
         </div>
 
+        {/* Transaction Table */}
         <DataTable
           data={[
             { id: "TRX-421", to: "TechFix Central", amount: "₹150", status: "Completed", date: "2023-10-23" },
+            { id: "TRX-422", to: "Mobile Heroes", amount: "₹400", status: "Completed", date: "2023-10-22" },
           ]}
           columns={[
             { header: "Transaction ID", accessorKey: "id" },
             { header: "To", accessorKey: "to" },
             { header: "Amount", accessorKey: "amount" },
-            { header: "Status", cell: () => <span className="text-emerald-600 font-medium flex items-center"><CheckCircle2 className="w-4 h-4 mr-1" /> Completed</span> },
+            {
+              header: "Status",
+              cell: () => (
+                <span className="inline-flex items-center gap-1.5 text-emerald-600 font-medium text-sm">
+                  <CheckCircle2 className="w-4 h-4" /> Completed
+                </span>
+              ),
+            },
             { header: "Date", accessorKey: "date" },
           ]}
         />
       </div>
 
-      <div className="h-px bg-slate-200" />
+      <hr className="border-slate-200" />
 
-      {/* Notifications Hub */}
+      {/* Broadcasts Section */}
       <div>
-        <h1 className="text-3xl font-bold font-heading mb-6">Broadcasts</h1>
-        <div className="bg-card p-6 rounded-xl border border-slate-200 shadow-sm max-w-2xl">
-          <h3 className="font-semibold text-slate-800 mb-4">Send a Broadcast Message</h3>
-          <p className="text-sm text-slate-500 mb-6">Send an immediate push notification or email to selected shopkeepers.</p>
+        <h1 className="text-2xl sm:text-3xl font-bold font-heading mb-6">Broadcasts</h1>
+
+        <div className="card p-5 sm:p-6 max-w-2xl">
+          <h3 className="font-semibold text-slate-800 mb-1">Send a Broadcast Message</h3>
+          <p className="text-sm text-slate-500 mb-6">
+            Send an immediate push notification to selected shopkeepers.
+          </p>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Recipients</label>
-              <select className="w-full border border-slate-200 rounded-lg p-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary">
+              <label className="label">Recipients</label>
+              <select className="input">
                 <option>All Active Shopkeepers</option>
                 <option>TechFix Central</option>
+                <option>Mobile Heroes</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Message</label>
+              <label className="label">Message</label>
               <textarea
                 rows={4}
-                className="w-full border border-slate-200 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                placeholder="Alert regarding delays..."
-              ></textarea>
+                className="input resize-none"
+                placeholder="Type your message here..."
+              />
             </div>
 
-            <button className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 transition">
+            <button className="btn-primary">
               <Send className="w-4 h-4" />
               Send Broadcast
             </button>
           </div>
         </div>
       </div>
-
     </div>
   );
 }

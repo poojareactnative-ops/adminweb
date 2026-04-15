@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowDownToLine, Search, Filter } from "lucide-react";
 import { DataTable } from "../components/ui/DataTable";
 import { StatusBadge } from "../components/ui/StatusBadge";
 import { Drawer } from "../components/ui/Drawer";
@@ -28,8 +29,17 @@ const initialMockOrders = [
 
 export function RepairOrders() {
   const [orders, setOrders] = useState(initialMockOrders);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState<OrderStatus | "All">("All");
   const [selectedOrder, setSelectedOrder] = useState<typeof initialMockOrders[0] | null>(null);
   const [editStatus, setEditStatus] = useState<OrderStatus>("Pending");
+
+  const filteredOrders = orders.filter(o => {
+    const matchesSearch = o.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         o.customer.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesStatus = statusFilter === "All" || o.status === statusFilter;
+    return matchesSearch && matchesStatus;
+  });
 
   const adminCommission = selectedOrder ? (selectedOrder.cost * 0.15).toFixed(2) : "0";
 
@@ -47,10 +57,42 @@ export function RepairOrders() {
 
   return (
     <div className="space-y-6 animate-fadeIn">
-      <h1 className="text-2xl sm:text-3xl font-bold font-heading">Repair Orders</h1>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <h1 className="text-2xl sm:text-3xl font-bold font-heading">Repair Orders</h1>
+        <button className="btn-outline self-start sm:self-auto" onClick={() => alert("Simulating CSV Export...")}>
+          <ArrowDownToLine className="w-4 h-4" />
+          Export CSV
+        </button>
+      </div>
+
+      <div className="flex flex-col md:flex-row gap-4 items-center">
+        <div className="relative flex-1 w-full">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <input
+            type="text"
+            className="input !pl-10"
+            placeholder="Search Order ID or Customer..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+        <div className="flex items-center gap-2 w-full md:w-auto">
+          <Filter className="w-4 h-4 text-slate-400 ml-2 hidden sm:block" />
+          <select
+            className="input !py-2 !h-auto md:w-40"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as any)}
+          >
+            <option value="All">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
 
       <DataTable
-        data={orders}
+        data={filteredOrders}
         onRowClick={handleRowClick}
         columns={[
           { header: "Order ID", accessorKey: "id" },
@@ -80,9 +122,19 @@ export function RepairOrders() {
         isOpen={!!selectedOrder}
         onClose={() => setSelectedOrder(null)}
         title={selectedOrder ? `Edit Order: ${selectedOrder.id}` : ""}
+        footer={
+          selectedOrder && (
+            <button
+              onClick={handleSaveStatus}
+              className="btn-primary w-full justify-center py-3"
+            >
+              Update Status
+            </button>
+          )
+        }
       >
         {selectedOrder && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {/* Device Image */}
             <div className="rounded-xl overflow-hidden border border-slate-200">
               <img
@@ -92,29 +144,20 @@ export function RepairOrders() {
               />
             </div>
 
-            {/* Device Info */}
+            {/* Device Information */}
             <div>
-              <h3 className="label !mb-2 !text-slate-800 !font-semibold">Device Information</h3>
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span className="text-slate-500">Model</span>
-                  <span className="font-medium text-slate-800">{selectedOrder.device}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-slate-500">Customer</span>
-                  <span className="font-medium text-slate-800">{selectedOrder.customer}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-slate-500">Date</span>
-                  <span className="font-medium text-slate-800">{selectedOrder.date}</span>
-                </div>
+              <h3 className="text-sm font-semibold text-slate-800 mb-3">Device Information</h3>
+              <div className="space-y-2.5">
+                <InfoRow label="Model" value={selectedOrder.device} />
+                <InfoRow label="Customer" value={selectedOrder.customer} />
+                <InfoRow label="Date" value={selectedOrder.date} />
               </div>
             </div>
 
             {/* Issue Description */}
             <div>
-              <h3 className="label !mb-2 !text-slate-800 !font-semibold">Issue Description</h3>
-              <p className="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-100">
+              <h3 className="text-sm font-semibold text-slate-800 mb-2">Issue Description</h3>
+              <p className="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-lg border border-slate-100">
                 {selectedOrder.description}
               </p>
             </div>
@@ -123,12 +166,9 @@ export function RepairOrders() {
 
             {/* Financials */}
             <div>
-              <h3 className="label !mb-2 !text-slate-800 !font-semibold">Financials</h3>
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span className="text-slate-500">Repair Cost</span>
-                  <span className="font-semibold text-slate-800">₹{selectedOrder.cost}</span>
-                </div>
+              <h3 className="text-sm font-semibold text-slate-800 mb-3">Financials</h3>
+              <div className="space-y-2.5">
+                <InfoRow label="Repair Cost" value={`₹${selectedOrder.cost}`} />
                 <div className="flex justify-between text-sm">
                   <span className="text-slate-500">Commission (15%)</span>
                   <span className="font-semibold text-emerald-600">₹{adminCommission}</span>
@@ -140,7 +180,7 @@ export function RepairOrders() {
 
             {/* Status Update */}
             <div>
-              <h3 className="label !mb-2 !text-slate-800 !font-semibold">Update Repair Status</h3>
+              <h3 className="text-sm font-semibold text-slate-800 mb-2">Update Repair Status</h3>
               <select
                 className="input"
                 value={editStatus}
@@ -151,13 +191,18 @@ export function RepairOrders() {
                 <option value="Completed">Completed</option>
               </select>
             </div>
-
-            <button onClick={handleSaveStatus} className="btn-primary w-full justify-center py-3">
-              Update Status
-            </button>
           </div>
         )}
       </Drawer>
+    </div>
+  );
+}
+
+function InfoRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex justify-between text-sm">
+      <span className="text-slate-500">{label}</span>
+      <span className="font-medium text-slate-800">{value}</span>
     </div>
   );
 }
