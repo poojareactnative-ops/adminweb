@@ -36,7 +36,7 @@ export function RepairOrders() {
 
   const filteredOrders = orders.filter(o => {
     const matchesSearch = o.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         o.customer.toLowerCase().includes(searchTerm.toLowerCase());
+      o.customer.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = statusFilter === "All" || o.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
@@ -56,68 +56,69 @@ export function RepairOrders() {
   };
 
   return (
-    <div className="space-y-6 animate-fadeIn">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <h1 className="text-2xl sm:text-3xl font-bold font-heading">Repair Orders</h1>
-        <button className="btn-outline self-start sm:self-auto" onClick={() => alert("Simulating CSV Export...")}>
-          <ArrowDownToLine className="w-4 h-4" />
-          Export CSV
-        </button>
-      </div>
-
-      <div className="flex flex-col md:flex-row gap-4 items-center">
-        <div className="relative flex-1 w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-          <input
-            type="text"
-            className="input !pl-10"
-            placeholder="Search Order ID or Customer..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
+    <>
+      <div className="space-y-6 animate-fadeIn">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <h1 className="text-2xl sm:text-3xl font-bold font-heading">Repair Orders</h1>
+          <button className="btn-outline self-start sm:self-auto" onClick={() => alert("Simulating CSV Export...")}>
+            <ArrowDownToLine className="w-4 h-4" />
+            Export CSV
+          </button>
         </div>
-        <div className="flex items-center gap-2 w-full md:w-auto">
-          <Filter className="w-4 h-4 text-slate-400 ml-2 hidden sm:block" />
-          <select
-            className="input !py-2 !h-auto md:w-40"
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value as any)}
-          >
-            <option value="All">All Status</option>
-            <option value="Pending">Pending</option>
-            <option value="In Progress">In Progress</option>
-            <option value="Completed">Completed</option>
-          </select>
+
+        <div className="flex flex-col md:flex-row gap-4 items-center">
+          <div className="relative flex-1 w-full">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <input
+              type="text"
+              className="input !pl-10"
+              placeholder="Search Order ID or Customer..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+          <div className="flex items-center gap-2 w-full md:w-auto">
+            <Filter className="w-4 h-4 text-slate-400 ml-2 hidden sm:block" />
+            <select
+              className="input !py-2 !h-auto md:w-40"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value as any)}
+            >
+              <option value="All">All Status</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
         </div>
+
+        <DataTable
+          data={filteredOrders}
+          onRowClick={handleRowClick}
+          columns={[
+            { header: "Order ID", accessorKey: "id" },
+            { header: "Customer", accessorKey: "customer" },
+            { header: "Device", accessorKey: "device" },
+            { header: "Issue", accessorKey: "issue" },
+            { header: "Cost", cell: (item) => `₹${item.cost}` },
+            {
+              header: "Status",
+              cell: (item) => <StatusBadge status={item.status} />,
+            },
+            {
+              header: "Action",
+              cell: (item) => (
+                <button
+                  onClick={(e) => { e.stopPropagation(); handleRowClick(item); }}
+                  className="text-primary hover:text-primary-hover font-medium text-sm transition-colors"
+                >
+                  Edit Order
+                </button>
+              ),
+            },
+          ]}
+        />
       </div>
-
-      <DataTable
-        data={filteredOrders}
-        onRowClick={handleRowClick}
-        columns={[
-          { header: "Order ID", accessorKey: "id" },
-          { header: "Customer", accessorKey: "customer" },
-          { header: "Device", accessorKey: "device" },
-          { header: "Issue", accessorKey: "issue" },
-          { header: "Cost", cell: (item) => `₹${item.cost}` },
-          {
-            header: "Status",
-            cell: (item) => <StatusBadge status={item.status} />,
-          },
-          {
-            header: "Action",
-            cell: (item) => (
-              <button
-                onClick={(e) => { e.stopPropagation(); handleRowClick(item); }}
-                className="text-primary hover:text-primary-hover font-medium text-sm transition-colors"
-              >
-                Edit Order
-              </button>
-            ),
-          },
-        ]}
-      />
-
       <Drawer
         isOpen={!!selectedOrder}
         onClose={() => setSelectedOrder(null)}
@@ -194,7 +195,7 @@ export function RepairOrders() {
           </div>
         )}
       </Drawer>
-    </div>
+    </>
   );
 }
 

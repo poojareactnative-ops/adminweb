@@ -117,251 +117,252 @@ export function Transactions() {
   };
 
   return (
-    <div className="space-y-6 sm:space-y-8 animate-fadeIn">
-      <h1 className="text-2xl sm:text-3xl font-bold font-heading">Transactions</h1>
+    <>
+      <div className="space-y-6 sm:space-y-8 animate-fadeIn">
+        <h1 className="text-2xl sm:text-3xl font-bold font-heading">Transactions</h1>
 
-      {/* ─── Summary Cards ─── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <StatCard title="Total Balance" value={`₹${totalBalance.toLocaleString("en-IN")}`} icon={Wallet} trend={{ value: 8.2, isPositive: true }} />
-        <StatCard title="Total Paid" value={`₹${totalPaid.toLocaleString("en-IN")}`} icon={ArrowUpRight} trend={{ value: 12.1, isPositive: true }} />
-        <StatCard title="Pending Payouts" value={`₹${totalPending.toLocaleString("en-IN")}`} icon={Clock} trend={{ value: 3.4, isPositive: false }} />
-        <StatCard title="Today's Transactions" value={todayTx} icon={CalendarDays} />
-      </div>
-
-      {/* ─── Partner Payment Table ─── */}
-      <section>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-          <h2 className="text-lg sm:text-xl font-bold font-heading">Partner Payouts</h2>
-          <div className="flex flex-wrap gap-2">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search partners..."
-                className="input pl-9 !py-2 w-48 sm:w-56"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-            <select
-              className="input !py-2 !w-auto"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-            >
-              <option value="all">All Status</option>
-              <option value="Pending">Pending</option>
-              <option value="Completed">Paid</option>
-            </select>
-            <button className="btn-outline !py-2">
-              <CalendarDays className="w-4 h-4 text-slate-400" />
-              <span className="hidden sm:inline">Oct 1 - Oct 31</span>
-            </button>
-          </div>
+        {/* ─── Summary Cards ─── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <StatCard title="Total Balance" value={`₹${totalBalance.toLocaleString("en-IN")}`} icon={Wallet} trend={{ value: 8.2, isPositive: true }} />
+          <StatCard title="Total Paid" value={`₹${totalPaid.toLocaleString("en-IN")}`} icon={ArrowUpRight} trend={{ value: 12.1, isPositive: true }} />
+          <StatCard title="Pending Payouts" value={`₹${totalPending.toLocaleString("en-IN")}`} icon={Clock} trend={{ value: 3.4, isPositive: false }} />
+          <StatCard title="Today's Transactions" value={todayTx} icon={CalendarDays} />
         </div>
 
-        <div className="card overflow-hidden">
-          {/* Desktop Table */}
-          <div className="hidden sm:block overflow-x-auto max-h-[600px]">
-            <table className="w-full text-left text-sm relative">
-              <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-sm shadow-[0_1px_0_0_rgba(226,232,240,1)]">
-                <tr className="border-b border-slate-200">
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Partner</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Mobile</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Earnings</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Last Payment</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filteredPartners.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-50/60 transition-colors">
-                    <td className="px-5 py-3.5 font-medium text-slate-800 whitespace-nowrap">{p.name}</td>
-                    <td className="px-5 py-3.5 text-slate-600 whitespace-nowrap tabular-nums">{p.mobile}</td>
-                    <td className="px-5 py-3.5 text-slate-700 font-semibold tabular-nums">₹{p.totalEarnings.toLocaleString("en-IN")}</td>
-                    <td className="px-5 py-3.5 tabular-nums">
-                      <span className={p.pendingAmount > 0 ? "text-amber-600 font-semibold" : "text-slate-400"}>
+        {/* ─── Partner Payment Table ─── */}
+        <section>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <h2 className="text-lg sm:text-xl font-bold font-heading">Partner Payouts</h2>
+            <div className="flex flex-wrap gap-2">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Search partners..."
+                  className="input pl-9 !py-2 w-48 sm:w-56"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+              <select
+                className="input !py-2 !w-auto"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+              >
+                <option value="all">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Paid</option>
+              </select>
+              <button className="btn-outline !py-2">
+                <CalendarDays className="w-4 h-4 text-slate-400" />
+                <span className="hidden sm:inline">Oct 1 - Oct 31</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="card overflow-hidden">
+            {/* Desktop Table */}
+            <div className="hidden sm:block overflow-x-auto max-h-[600px]">
+              <table className="w-full text-left text-sm relative">
+                <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-sm shadow-[0_1px_0_0_rgba(226,232,240,1)]">
+                  <tr className="border-b border-slate-200">
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Partner</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Mobile</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Earnings</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Last Payment</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredPartners.map((p) => (
+                    <tr key={p.id} className="hover:bg-slate-50/60 transition-colors">
+                      <td className="px-5 py-3.5 font-medium text-slate-800 whitespace-nowrap">{p.name}</td>
+                      <td className="px-5 py-3.5 text-slate-600 whitespace-nowrap tabular-nums">{p.mobile}</td>
+                      <td className="px-5 py-3.5 text-slate-700 font-semibold tabular-nums">₹{p.totalEarnings.toLocaleString("en-IN")}</td>
+                      <td className="px-5 py-3.5 tabular-nums">
+                        <span className={p.pendingAmount > 0 ? "text-amber-600 font-semibold" : "text-slate-400"}>
+                          {p.pendingAmount > 0 ? `₹${p.pendingAmount.toLocaleString("en-IN")}` : "—"}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3.5 text-slate-500 whitespace-nowrap">{p.lastPaymentDate}</td>
+                      <td className="px-5 py-3.5">
+                        <StatusBadge status={p.status} />
+                      </td>
+                      <td className="px-5 py-3.5">
+                        {p.pendingAmount > 0 ? (
+                          <button
+                            onClick={() => openPayDrawer(p)}
+                            className="text-sm font-medium text-primary hover:text-primary-hover transition-colors"
+                          >
+                            Pay Now
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-400">Cleared</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                  {filteredPartners.length === 0 && (
+                    <tr>
+                      <td colSpan={7} className="px-5 py-12 text-center text-slate-400 text-sm">
+                        No partners found matching your search.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile Cards */}
+            <div className="sm:hidden divide-y divide-slate-100">
+              {filteredPartners.length === 0 && (
+                <div className="px-4 py-12 text-center text-slate-400 text-sm">No partners found.</div>
+              )}
+              {filteredPartners.map((p) => (
+                <div key={p.id} className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="font-medium text-slate-800">{p.name}</p>
+                      <p className="text-xs text-slate-500 tabular-nums">{p.mobile}</p>
+                    </div>
+                    <StatusBadge status={p.status} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-sm">
+                    <div>
+                      <span className="text-xs text-slate-400">Earnings</span>
+                      <p className="font-semibold text-slate-700 tabular-nums">₹{p.totalEarnings.toLocaleString("en-IN")}</p>
+                    </div>
+                    <div>
+                      <span className="text-xs text-slate-400">Pending</span>
+                      <p className={`font-semibold tabular-nums ${p.pendingAmount > 0 ? "text-amber-600" : "text-slate-400"}`}>
                         {p.pendingAmount > 0 ? `₹${p.pendingAmount.toLocaleString("en-IN")}` : "—"}
-                      </span>
-                    </td>
-                    <td className="px-5 py-3.5 text-slate-500 whitespace-nowrap">{p.lastPaymentDate}</td>
-                    <td className="px-5 py-3.5">
-                      <StatusBadge status={p.status} />
-                    </td>
-                    <td className="px-5 py-3.5">
-                      {p.pendingAmount > 0 ? (
-                        <button
-                          onClick={() => openPayDrawer(p)}
-                          className="text-sm font-medium text-primary hover:text-primary-hover transition-colors"
-                        >
-                          Pay Now
-                        </button>
-                      ) : (
-                        <span className="text-xs text-slate-400">Cleared</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-                {filteredPartners.length === 0 && (
-                  <tr>
-                    <td colSpan={7} className="px-5 py-12 text-center text-slate-400 text-sm">
-                      No partners found matching your search.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile Cards */}
-          <div className="sm:hidden divide-y divide-slate-100">
-            {filteredPartners.length === 0 && (
-              <div className="px-4 py-12 text-center text-slate-400 text-sm">No partners found.</div>
-            )}
-            {filteredPartners.map((p) => (
-              <div key={p.id} className="p-4 space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="font-medium text-slate-800">{p.name}</p>
-                    <p className="text-xs text-slate-500 tabular-nums">{p.mobile}</p>
+                      </p>
+                    </div>
                   </div>
-                  <StatusBadge status={p.status} />
+                  {p.pendingAmount > 0 && (
+                    <button
+                      onClick={() => openPayDrawer(p)}
+                      className="btn-primary w-full justify-center py-2.5"
+                    >
+                      Pay Now
+                    </button>
+                  )}
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div>
-                    <span className="text-xs text-slate-400">Earnings</span>
-                    <p className="font-semibold text-slate-700 tabular-nums">₹{p.totalEarnings.toLocaleString("en-IN")}</p>
-                  </div>
-                  <div>
-                    <span className="text-xs text-slate-400">Pending</span>
-                    <p className={`font-semibold tabular-nums ${p.pendingAmount > 0 ? "text-amber-600" : "text-slate-400"}`}>
-                      {p.pendingAmount > 0 ? `₹${p.pendingAmount.toLocaleString("en-IN")}` : "—"}
-                    </p>
-                  </div>
-                </div>
-                {p.pendingAmount > 0 && (
-                  <button
-                    onClick={() => openPayDrawer(p)}
-                    className="btn-primary w-full justify-center py-2.5"
-                  >
-                    Pay Now
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Transaction History ─── */}
-      <section>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-          <h2 className="text-lg sm:text-xl font-bold font-heading">Transaction History</h2>
-          <div className="flex flex-wrap gap-2">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                className="input !pl-10 !py-2 !h-auto w-48 sm:w-64"
-                placeholder="Search history..."
-                value={historySearch}
-                onChange={(e) => setHistorySearch(e.target.value)}
-              />
+              ))}
             </div>
-            <select
-              className="input !py-2 !w-auto"
-              value={historyStatus}
-              onChange={(e) => setHistoryStatus(e.target.value)}
-            >
-              <option value="all">All Status</option>
-              <option value="Completed">Completed</option>
-              <option value="Cancelled">Failed</option>
-            </select>
-            <button className="btn-outline !py-2">
-              <Download className="w-4 h-4" />
-              <span className="hidden sm:inline">Export CSV</span>
-            </button>
           </div>
-        </div>
+        </section>
 
-        <div className="card overflow-hidden">
-          {/* Desktop */}
-          <div className="hidden sm:block overflow-x-auto max-h-[500px]">
-            <table className="w-full text-left text-sm relative">
-              <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-sm shadow-[0_1px_0_0_rgba(226,232,240,1)]">
-                <tr className="border-b border-slate-200">
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Txn ID</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Partner</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Amount</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Method</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-                  <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Date & Time</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filteredTransactions.map((t) => (
-                  <tr
-                    key={t.id}
-                    className="hover:bg-slate-50/60 transition-colors cursor-pointer group"
-                    onClick={() => setViewingTx(t)}
-                  >
-                    <td className="px-5 py-3.5 text-slate-500 font-mono text-xs group-hover:text-primary transition-colors">{t.id}</td>
-                    <td className="px-5 py-3.5 font-medium text-slate-800">{t.partner}</td>
-                    <td className="px-5 py-3.5 font-semibold text-slate-700 tabular-nums">₹{t.amount.toLocaleString("en-IN")}</td>
-                    <td className="px-5 py-3.5">
-                      <span className="inline-flex items-center gap-1.5 text-slate-600 text-xs text-nowrap">
-                        {methodIcons[t.method]}
-                        {t.method}
-                      </span>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <StatusBadge status={t.status} />
-                    </td>
-                    <td className="px-5 py-3.5 text-slate-500 whitespace-nowrap">
-                      <div className="text-xs font-medium">{t.date}</div>
-                      <div className="text-[10px] text-slate-400">{t.time}</div>
-                    </td>
-                  </tr>
-                ))}
-                {filteredTransactions.length === 0 && (
-                  <tr>
-                    <td colSpan={6} className="px-5 py-12 text-center text-slate-400 text-sm italic">
-                      No matching transactions found.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile */}
-          <div className="sm:hidden divide-y divide-slate-100">
-            {filteredTransactions.length === 0 && (
-              <div className="px-4 py-12 text-center text-slate-400 text-sm">No transactions found.</div>
-            )}
-            {filteredTransactions.map((t) => (
-              <div key={t.id} className="p-4 space-y-2">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="font-medium text-slate-800">{t.partner}</p>
-                    <p className="text-xs text-slate-400 font-mono">{t.id}</p>
-                  </div>
-                  <StatusBadge status={t.status} />
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-semibold text-slate-800 tabular-nums">₹{t.amount.toLocaleString("en-IN")}</span>
-                  <span className="inline-flex items-center gap-1 text-slate-500 text-xs">
-                    {methodIcons[t.method]} {t.method}
-                  </span>
-                </div>
-                <p className="text-xs text-slate-400 tabular-nums">{t.date} • {t.time}</p>
+        {/* ─── Transaction History ─── */}
+        <section>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <h2 className="text-lg sm:text-xl font-bold font-heading">Transaction History</h2>
+            <div className="flex flex-wrap gap-2">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <input
+                  type="text"
+                  className="input !pl-10 !py-2 !h-auto w-48 sm:w-64"
+                  placeholder="Search history..."
+                  value={historySearch}
+                  onChange={(e) => setHistorySearch(e.target.value)}
+                />
               </div>
-            ))}
+              <select
+                className="input !py-2 !w-auto"
+                value={historyStatus}
+                onChange={(e) => setHistoryStatus(e.target.value)}
+              >
+                <option value="all">All Status</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Failed</option>
+              </select>
+              <button className="btn-outline !py-2">
+                <Download className="w-4 h-4" />
+                <span className="hidden sm:inline">Export CSV</span>
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
 
+          <div className="card overflow-hidden">
+            {/* Desktop */}
+            <div className="hidden sm:block overflow-x-auto max-h-[500px]">
+              <table className="w-full text-left text-sm relative">
+                <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-sm shadow-[0_1px_0_0_rgba(226,232,240,1)]">
+                  <tr className="border-b border-slate-200">
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Txn ID</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Partner</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Amount</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Method</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Date & Time</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredTransactions.map((t) => (
+                    <tr
+                      key={t.id}
+                      className="hover:bg-slate-50/60 transition-colors cursor-pointer group"
+                      onClick={() => setViewingTx(t)}
+                    >
+                      <td className="px-5 py-3.5 text-slate-500 font-mono text-xs group-hover:text-primary transition-colors">{t.id}</td>
+                      <td className="px-5 py-3.5 font-medium text-slate-800">{t.partner}</td>
+                      <td className="px-5 py-3.5 font-semibold text-slate-700 tabular-nums">₹{t.amount.toLocaleString("en-IN")}</td>
+                      <td className="px-5 py-3.5">
+                        <span className="inline-flex items-center gap-1.5 text-slate-600 text-xs text-nowrap">
+                          {methodIcons[t.method]}
+                          {t.method}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <StatusBadge status={t.status} />
+                      </td>
+                      <td className="px-5 py-3.5 text-slate-500 whitespace-nowrap">
+                        <div className="text-xs font-medium">{t.date}</div>
+                        <div className="text-[10px] text-slate-400">{t.time}</div>
+                      </td>
+                    </tr>
+                  ))}
+                  {filteredTransactions.length === 0 && (
+                    <tr>
+                      <td colSpan={6} className="px-5 py-12 text-center text-slate-400 text-sm italic">
+                        No matching transactions found.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile */}
+            <div className="sm:hidden divide-y divide-slate-100">
+              {filteredTransactions.length === 0 && (
+                <div className="px-4 py-12 text-center text-slate-400 text-sm">No transactions found.</div>
+              )}
+              {filteredTransactions.map((t) => (
+                <div key={t.id} className="p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="font-medium text-slate-800">{t.partner}</p>
+                      <p className="text-xs text-slate-400 font-mono">{t.id}</p>
+                    </div>
+                    <StatusBadge status={t.status} />
+                  </div>
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="font-semibold text-slate-800 tabular-nums">₹{t.amount.toLocaleString("en-IN")}</span>
+                    <span className="inline-flex items-center gap-1 text-slate-500 text-xs">
+                      {methodIcons[t.method]} {t.method}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-400 tabular-nums">{t.date} • {t.time}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
       {/* ─── Payment Drawer ─── */}
       <Drawer
         isOpen={!!selectedPartner}
@@ -539,7 +540,7 @@ export function Transactions() {
           </div>
         )}
       </Drawer>
-    </div>
+    </>
   );
 }
 
